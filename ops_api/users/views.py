@@ -4,7 +4,11 @@ from rest_framework.response import Response
 from rest_framework import status
 from django.core.mail import send_mail
 from .models import User
-from .serializers import RequestOTPSerializer, VerifyOTPSerializer, RegisterFinalSerializer
+from .serializers import RequestOTPSerializer, VerifyOTPSerializer, RegisterFinalSerializer, MyTokenObtainPairSerializer
+from rest_framework_simplejwt.views import TokenObtainPairView
+
+class MyTokenObtainPairView(TokenObtainPairView):
+    serializer_class = MyTokenObtainPairSerializer
 
 class RequestOTPView(APIView):
     def post(self, request):

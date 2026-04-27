@@ -19,10 +19,12 @@ const Login = ({ onLoginSuccess }) => {
         setMessage('');
         try {
             const response = await axios.post('http://127.0.0.1:8000/api/users/login/', formData);
-            localStorage.setItem('access_token', response.data.access);
-            localStorage.setItem('refresh_token', response.data.refresh);
+            const { access, refresh, role } = response.data;
+            localStorage.setItem('access_token', access);
+            localStorage.setItem('refresh_token', refresh);
+            localStorage.setItem('user_role', role);
             setMessage('Login successful!');
-            if (onLoginSuccess) onLoginSuccess();
+            if (onLoginSuccess) onLoginSuccess(access, role);
         } catch (error) {
             setMessage('Invalid email or password.');
         }
